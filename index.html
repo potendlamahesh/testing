@@ -1,46 +1,1105 @@
+```html
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
-  <!--
-    If you are serving your web app in a path other than the root, change the
-    href value below to reflect the base path you are serving from.
 
-    The path provided below has to start and end with a slash "/" in order for
-    it to work correctly.
+    <meta charset="UTF-8">
 
-    For more details:
-    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    This is a placeholder for base href that will be replaced by the value of
-    the `--base-href` argument provided to `flutter build`.
-  -->
-  <base href="/">
+    <title>Django API Demo</title>
 
-  <meta charset="UTF-8">
-  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="A new Flutter project.">
 
-  <!-- iOS meta tags & icons -->
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="testcode">
-  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+    <style>
 
-  <!-- Favicon -->
-  <link rel="icon" type="image/png" href="favicon.png"/>
+        * {
+            box-sizing: border-box;
+        }
 
-  <title>testcode</title>
-  <link rel="manifest" href="manifest.json">
+
+        body {
+
+            margin: 0;
+
+            font-family: Arial, sans-serif;
+
+            background: #f4f6f8;
+
+            min-height: 100vh;
+
+        }
+
+
+        /* =========================
+           APP BAR
+        ========================= */
+
+        .app-bar {
+
+            height: 65px;
+
+            background: #1976d2;
+
+            color: white;
+
+            display: flex;
+
+            align-items: center;
+
+            padding: 0 25px;
+
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+
+        }
+
+
+        .app-bar h2 {
+
+            margin: 0;
+
+            font-size: 21px;
+
+        }
+
+
+        /* =========================
+           PAGE CONTAINER
+        ========================= */
+
+        .page {
+
+            max-width: 450px;
+
+            margin: 60px auto;
+
+            padding: 20px;
+
+        }
+
+
+        /* =========================
+           REGISTER CARD
+        ========================= */
+
+        .card {
+
+            background: white;
+
+            padding: 30px;
+
+            border-radius: 12px;
+
+            box-shadow: 0 3px 12px rgba(0,0,0,0.12);
+
+        }
+
+
+        .title {
+
+            text-align: center;
+
+            font-size: 28px;
+
+            font-weight: bold;
+
+            margin-bottom: 30px;
+
+        }
+
+
+        /* =========================
+           INPUTS
+        ========================= */
+
+        .input-group {
+
+            margin-bottom: 18px;
+
+        }
+
+
+        .input-group label {
+
+            display: block;
+
+            margin-bottom: 7px;
+
+            font-weight: bold;
+
+        }
+
+
+        .input-group input {
+
+            width: 100%;
+
+            padding: 13px;
+
+            border: 1px solid #ccc;
+
+            border-radius: 6px;
+
+            font-size: 16px;
+
+        }
+
+
+        .input-group input:focus {
+
+            outline: none;
+
+            border-color: #1976d2;
+
+        }
+
+
+        /* =========================
+           BUTTON
+        ========================= */
+
+        .signup-button {
+
+            width: 100%;
+
+            padding: 13px;
+
+            background: #1976d2;
+
+            color: white;
+
+            border: none;
+
+            border-radius: 6px;
+
+            font-size: 16px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+        }
+
+
+        .signup-button:hover {
+
+            background: #125ca5;
+
+        }
+
+
+        .signup-button:disabled {
+
+            background: #999;
+
+            cursor: not-allowed;
+
+        }
+
+
+        /* =========================
+           RESPONSE
+        ========================= */
+
+        .response-box {
+
+            margin-top: 20px;
+
+            padding: 15px;
+
+            background: #f1f1f1;
+
+            border-radius: 6px;
+
+            white-space: pre-wrap;
+
+            font-family: monospace;
+
+            font-size: 14px;
+
+            overflow-x: auto;
+
+            min-height: 50px;
+
+        }
+
+
+        /* =========================
+           VIEW USERS BUTTON
+        ========================= */
+
+        .users-button {
+
+            display: block;
+
+            width: 100%;
+
+            margin-top: 20px;
+
+            padding: 13px;
+
+            background: white;
+
+            color: #1976d2;
+
+            border: 1px solid #1976d2;
+
+            border-radius: 6px;
+
+            font-size: 15px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+        }
+
+
+        .users-button:hover {
+
+            background: #eaf3ff;
+
+        }
+
+
+        /* =========================
+           USERS PAGE
+        ========================= */
+
+        .users-page {
+
+            display: none;
+
+            max-width: 800px;
+
+            margin: 30px auto;
+
+            padding: 20px;
+
+        }
+
+
+        .users-header {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            margin-bottom: 20px;
+
+        }
+
+
+        .users-header h1 {
+
+            margin: 0;
+
+        }
+
+
+        .back-button {
+
+            padding: 10px 18px;
+
+            border: none;
+
+            background: #1976d2;
+
+            color: white;
+
+            border-radius: 5px;
+
+            cursor: pointer;
+
+        }
+
+
+        .refresh-button {
+
+            padding: 10px 18px;
+
+            border: 1px solid #1976d2;
+
+            background: white;
+
+            color: #1976d2;
+
+            border-radius: 5px;
+
+            cursor: pointer;
+
+        }
+
+
+        /* =========================
+           USER CARD
+        ========================= */
+
+        .user-card {
+
+            background: white;
+
+            padding: 18px;
+
+            margin-bottom: 10px;
+
+            border-radius: 8px;
+
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 15px;
+
+        }
+
+
+        .user-id {
+
+            width: 45px;
+
+            height: 45px;
+
+            background: #1976d2;
+
+            color: white;
+
+            border-radius: 50%;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-weight: bold;
+
+        }
+
+
+        .username {
+
+            font-size: 18px;
+
+            font-weight: bold;
+
+        }
+
+
+        .created {
+
+            color: #666;
+
+            margin-top: 5px;
+
+            font-size: 14px;
+
+        }
+
+
+        .loading {
+
+            text-align: center;
+
+            padding: 30px;
+
+        }
+
+
+        .error {
+
+            background: #ffe5e5;
+
+            color: #b00020;
+
+            padding: 15px;
+
+            border-radius: 6px;
+
+        }
+
+
+        @media (max-width: 600px) {
+
+            .page {
+
+                margin: 30px 10px;
+
+            }
+
+            .users-page {
+
+                margin: 20px 10px;
+
+            }
+
+        }
+
+    </style>
+
 </head>
-<body>
-  <!--
-    You can customize the "flutter_bootstrap.js" script.
-    This is useful to provide a custom configuration to the Flutter loader
-    or to give the user feedback during the initialization process.
 
-    For more details:
-    * https://docs.flutter.dev/platform-integration/web/initialization
-  -->
-  <script src="flutter_bootstrap.js" async></script>
+
+<body>
+
+
+<!-- ==========================================
+     APP BAR
+=========================================== -->
+
+<div class="app-bar">
+
+    <h2 id="appTitle">
+
+        Register
+
+    </h2>
+
+</div>
+
+
+
+<!-- ==========================================
+     REGISTER PAGE
+=========================================== -->
+
+<div class="page" id="registerPage">
+
+
+    <div class="card">
+
+
+        <div class="title">
+
+            Create Account
+
+        </div>
+
+
+        <form id="registerForm">
+
+
+            <!-- USERNAME -->
+
+            <div class="input-group">
+
+                <label for="username">
+
+                    Username
+
+                </label>
+
+                <input
+                    type="text"
+                    id="username"
+                    placeholder="Enter username"
+                    required
+                >
+
+            </div>
+
+
+
+            <!-- PASSWORD -->
+
+            <div class="input-group">
+
+                <label for="password">
+
+                    Password
+
+                </label>
+
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Enter password"
+                    required
+                >
+
+            </div>
+
+
+
+            <!-- SIGN UP -->
+
+            <button
+                type="submit"
+                class="signup-button"
+                id="signupButton"
+            >
+
+                SIGN UP
+
+            </button>
+
+
+        </form>
+
+
+
+        <!-- API RESPONSE -->
+
+        <div
+            class="response-box"
+            id="responseBox"
+        >
+
+            API response will appear here...
+
+        </div>
+
+
+
+        <!-- USERS PAGE -->
+
+        <button
+            class="users-button"
+            id="viewUsersButton"
+        >
+
+            VIEW ALL USERS
+
+        </button>
+
+
+    </div>
+
+</div>
+
+
+
+<!-- ==========================================
+     USERS PAGE
+=========================================== -->
+
+<div
+    class="users-page"
+    id="usersPage"
+>
+
+
+    <div class="users-header">
+
+
+        <button
+            class="back-button"
+            id="backButton"
+        >
+
+            ← Back
+
+        </button>
+
+
+        <h1>
+
+            All Users
+
+        </h1>
+
+
+        <button
+            class="refresh-button"
+            id="refreshButton"
+        >
+
+            Refresh
+
+        </button>
+
+
+    </div>
+
+
+
+    <!-- USERS RESPONSE -->
+
+    <div id="usersContainer">
+
+        <div class="loading">
+
+            Loading users...
+
+        </div>
+
+    </div>
+
+
+</div>
+
+
+
+<script>
+
+
+// ======================================================
+// API URLs
+// ======================================================
+
+
+const SIGNUP_API =
+    "https://api.chandus7.in/testingsignup/";
+
+
+const GET_USERS_API =
+    "https://api.chandus7.in/testinggetusers/";
+
+
+
+// ======================================================
+// ELEMENTS
+// ======================================================
+
+
+const registerPage =
+    document.getElementById("registerPage");
+
+
+const usersPage =
+    document.getElementById("usersPage");
+
+
+const registerForm =
+    document.getElementById("registerForm");
+
+
+const usernameInput =
+    document.getElementById("username");
+
+
+const passwordInput =
+    document.getElementById("password");
+
+
+const signupButton =
+    document.getElementById("signupButton");
+
+
+const responseBox =
+    document.getElementById("responseBox");
+
+
+const viewUsersButton =
+    document.getElementById("viewUsersButton");
+
+
+const backButton =
+    document.getElementById("backButton");
+
+
+const refreshButton =
+    document.getElementById("refreshButton");
+
+
+const usersContainer =
+    document.getElementById("usersContainer");
+
+
+const appTitle =
+    document.getElementById("appTitle");
+
+
+
+// ======================================================
+// REGISTER API
+// POST /testingsignup/
+// ======================================================
+
+
+registerForm.addEventListener(
+    "submit",
+    async function(event) {
+
+
+        // Stop normal form submission
+
+        event.preventDefault();
+
+
+
+        // Get values
+
+        const username =
+            usernameInput.value.trim();
+
+
+        const password =
+            passwordInput.value;
+
+
+
+        // Disable button
+
+        signupButton.disabled = true;
+
+        signupButton.textContent =
+            "REGISTERING...";
+
+
+        responseBox.textContent =
+            "Calling API...";
+
+
+
+        try {
+
+
+            // ==========================================
+            // CALL DJANGO POST API
+            // ==========================================
+
+
+            const response = await fetch(
+                SIGNUP_API,
+                {
+
+                    method: "POST",
+
+                    headers: {
+
+                        "Content-Type":
+                            "application/json"
+
+                    },
+
+                    body: JSON.stringify({
+
+                        username: username,
+
+                        password: password
+
+                    })
+
+                }
+            );
+
+
+
+            // ==========================================
+            // READ JSON RESPONSE
+            // ==========================================
+
+
+            const data =
+                await response.json();
+
+
+
+            // ==========================================
+            // SHOW RESPONSE
+            // ==========================================
+
+
+            responseBox.textContent =
+
+                "HTTP Status: "
+                + response.status
+                + "\n\n"
+                + JSON.stringify(
+                    data,
+                    null,
+                    2
+                );
+
+
+
+        }
+
+        catch (error) {
+
+
+            responseBox.textContent =
+
+                "Error connecting to Django:\n\n"
+                + error.message;
+
+        }
+
+
+        finally {
+
+
+            signupButton.disabled = false;
+
+            signupButton.textContent =
+                "SIGN UP";
+
+        }
+
+    }
+);
+
+
+
+// ======================================================
+// SHOW USERS PAGE
+// ======================================================
+
+
+viewUsersButton.addEventListener(
+    "click",
+    function() {
+
+
+        registerPage.style.display =
+            "none";
+
+
+        usersPage.style.display =
+            "block";
+
+
+        appTitle.textContent =
+            "All Users";
+
+
+        getUsers();
+
+    }
+);
+
+
+
+// ======================================================
+// BACK TO REGISTER
+// ======================================================
+
+
+backButton.addEventListener(
+    "click",
+    function() {
+
+
+        usersPage.style.display =
+            "none";
+
+
+        registerPage.style.display =
+            "block";
+
+
+        appTitle.textContent =
+            "Register";
+
+    }
+);
+
+
+
+// ======================================================
+// REFRESH USERS
+// ======================================================
+
+
+refreshButton.addEventListener(
+    "click",
+    function() {
+
+        getUsers();
+
+    }
+);
+
+
+
+// ======================================================
+// GET USERS API
+// GET /testinggetusers/
+// ======================================================
+
+
+async function getUsers() {
+
+
+    usersContainer.innerHTML = `
+
+        <div class="loading">
+
+            Loading users...
+
+        </div>
+
+    `;
+
+
+
+    try {
+
+
+        // ==========================================
+        // CALL DJANGO GET API
+        // ==========================================
+
+
+        const response = await fetch(
+            GET_USERS_API,
+            {
+
+                method: "GET"
+
+            }
+        );
+
+
+
+        // ==========================================
+        // CHECK HTTP STATUS
+        // ==========================================
+
+
+        if (!response.ok) {
+
+            throw new Error(
+                "Server returned "
+                + response.status
+            );
+
+        }
+
+
+
+        // ==========================================
+        // CONVERT RESPONSE TO JSON
+        // ==========================================
+
+
+        const data =
+            await response.json();
+
+
+
+        console.log(
+            "GET USERS RESPONSE:",
+            data
+        );
+
+
+
+        // ==========================================
+        // GET USERS ARRAY
+        // ==========================================
+
+
+        const users =
+            data.users || [];
+
+
+
+        // ==========================================
+        // NO USERS
+        // ==========================================
+
+
+        if (users.length === 0) {
+
+
+            usersContainer.innerHTML = `
+
+                <div class="loading">
+
+                    No users found.
+
+                </div>
+
+            `;
+
+            return;
+
+        }
+
+
+
+        // ==========================================
+        // CREATE USER CARDS
+        // ==========================================
+
+
+        usersContainer.innerHTML = "";
+
+
+
+        users.forEach(function(user) {
+
+
+            const userCard =
+                document.createElement("div");
+
+
+            userCard.className =
+                "user-card";
+
+
+
+            userCard.innerHTML = `
+
+                <div class="user-id">
+
+                    ${user.id}
+
+                </div>
+
+
+                <div>
+
+                    <div class="username">
+
+                        ${user.username}
+
+                    </div>
+
+
+                    <div class="created">
+
+                        Created:
+                        ${user.created_at || "N/A"}
+
+                    </div>
+
+                </div>
+
+            `;
+
+
+
+            usersContainer.appendChild(
+                userCard
+            );
+
+        });
+
+
+    }
+
+    catch (error) {
+
+
+        usersContainer.innerHTML = `
+
+            <div class="error">
+
+                Error connecting to Django:
+
+                <br><br>
+
+                ${error.message}
+
+            </div>
+
+        `;
+
+    }
+
+}
+
+</script>
+
+
 </body>
+
 </html>
+```
